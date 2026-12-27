@@ -1,6 +1,38 @@
-/* Put your design here. */
-body { font-family: system-ui, sans-serif; margin: 0; padding: 1rem; }
-main { max-width: 24rem; margin: auto; }
-label { display: block; margin: .75rem 0; }
-input, select, button { font: inherit; padding: .5rem; }
-[hidden] { display: none; }
+:root{--bg:#0b0f12;--card:#12171b;--high:#21272b;--text:#eef1f5;--line:#43474b;--primary:#a8a4ff;--on:#1e009f;--cyan:#72d9fd;color-scheme:dark}
+:root.light{--bg:#f4f7fb;--card:#fff;--high:#dee3e8;--text:#181c1f;--line:#c3c7cb;--primary:#4b3fe2;--on:#fff;--cyan:#00647c;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 "Source Sans 3",sans-serif}
+h1,h2,strong,.card b{font-family:Outfit,sans-serif}
+header{display:flex;gap:8px;align-items:center;padding:14px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+#brand{margin-right:auto;font-size:1.25rem}
+header .chip{margin-left:auto}
+main{max-width:64rem;margin:auto;padding:20px}
+#game{max-width:30rem;margin:auto}
+img{display:block;width:100%;max-width:20rem;height:13rem;object-fit:cover;margin:auto;border-radius:24px}
+h1{font-size:2rem;margin:20px 0 0}
+h2{display:flex;align-items:center;gap:8px;margin:0}
+h2 .chip{margin-left:auto}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr))}
+.card{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.card>.btn{margin-top:auto}
+.easy h2::before,.medium h2::before,.hard h2::before,.custom h2::before{content:"";width:12px;height:12px;border-radius:50%;background:#15803d}
+.medium h2::before{background:var(--cyan)}.hard h2::before{background:var(--primary)}.custom h2::before{background:#ff9dd0}
+.chip,.pill{background:var(--high);color:var(--text);border:0;border-radius:99px;padding:4px 14px;font:500 .85rem "Fira Code",monospace}
+.pill{padding:8px 12px;cursor:pointer}
+.btn{width:100%;min-height:52px;border:0;border-radius:16px;background:var(--primary);color:var(--on);font:600 1rem "Source Sans 3",sans-serif;cursor:pointer}
+.alt{background:var(--high);color:var(--text)}
+.btn:disabled{opacity:.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#game>.two{margin-bottom:20px}
+.card b{font:500 1.2rem "Fira Code",monospace}
+input{display:block;width:100%;margin-top:4px;padding:10px 16px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--text);font:500 1.1rem "Fira Code",monospace}
+#guess{font-size:1.8rem;text-align:center;margin-bottom:16px}
+.row{display:flex;justify-content:space-between}
+#range{color:var(--cyan);font-family:"Fira Code",monospace}
+.bar{position:relative;height:12px;border-radius:99px;background:var(--high)}
+.bar i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--cyan)}
+.hint{text-align:center;padding:24px 12px}
+.hint h2{justify-content:center;font-size:1.7rem}
+#history{display:flex;flex-wrap:wrap;gap:8px}
+#error{color:#ff8796}

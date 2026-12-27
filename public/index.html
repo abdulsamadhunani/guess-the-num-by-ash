@@ -3,40 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guess the Number</title>
+<title>Andaza Lagao — Guess the Number</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Source+Sans+3:wght@400;600&family=Fira+Code:wght@500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header>
+  <button id="back" class="pill" hidden>← Modes</button>
+  <strong id="brand">Andaza Lagao</strong>
+  <span class="chip">Session <span id="total">0</span> pts</span>
+  <button id="theme" class="pill" aria-label="Switch light or dark theme">☀</button>
+</header>
 <main>
+<section id="modes">
+  <img src="logo.jpg" alt="Andaza Lagao">
   <h1>Guess the Number</h1>
-  <details>
-    <summary>How to play</summary>
-    <p>Easy: 1–25, 5 attempts, 5 points, −1 per wrong guess.</p>
-    <p>Medium: 1–30, 3 attempts, 15 points, −5 per wrong guess.</p>
-    <p>Hard: 1–50, 1 attempt, 25 points.</p>
-    <p>Custom: your own range, unlimited attempts, no score.</p>
-  </details>
-
-  <label>Level
-    <select id="level">
-      <option value="easy">Easy</option>
-      <option value="medium">Medium</option>
-      <option value="hard">Hard</option>
-      <option value="custom">Custom</option>
-    </select>
-  </label>
-  <div id="custom" hidden>
-    <label>Start <input id="start" type="number" value="1"></label>
-    <label>End <input id="end" type="number" value="100"></label>
+  <p>The bot picks a secret number. Each wrong guess tells you whether it is higher or lower.</p>
+  <div class="grid">
+<article class="card easy"><h2>Easy<span class="chip">1–25 · 5 tries</span></h2><p>Start with 5 points and lose 1 per wrong guess.</p><button class="btn" data-level="easy">Start Easy</button></article>
+<article class="card medium"><h2>Medium<span class="chip">1–30 · 3 tries</span></h2><p>Start with 15 points and lose 5 per wrong guess.</p><button class="btn" data-level="medium">Start Medium</button></article>
+<article class="card hard"><h2>Hard<span class="chip">1–50 · 1 try</span></h2><p>A correct guess earns 25 points.</p><button class="btn" data-level="hard">Start Hard</button></article>
+<article class="card custom"><h2>Custom<span class="chip">Unlimited</span></h2><p>Choose your range. Unlimited attempts and no score.</p>
+<div class="two"><label>Min<input id="min" type="number" value="1"></label><label>Max<input id="max" type="number" value="100"></label></div>
+<button class="btn alt" data-level="custom">Start Custom</button></article>
   </div>
-  <button id="play">Start game</button>
-
-  <div id="game" hidden>
-    <p id="info"></p>
-    <label>Your guess <input id="guess" type="number"></label>
-    <button id="send">Guess</button>
+  <p id="error" role="alert"></p>
+</section>
+<section id="game" hidden>
+  <div class="two">
+    <div class="card">Attempts left<b id="tries"></b></div>
+    <div class="card">Round score<b id="score"></b></div>
   </div>
-  <p id="message" role="status"></p>
+  <div class="card">
+    <div class="row">Active range<span id="range"></span></div>
+    <div class="bar"><i id="fill"></i></div>
+    <div class="hint" role="status"><h2 id="title"></h2><p id="sub"></p></div>
+    <form id="form">
+      <label>Your guess<input id="guess" type="number" required></label>
+      <button class="btn" id="send">Submit Guess</button>
+    </form>
+    <button class="btn" id="again" hidden>Play again</button>
+  </div>
+  <p>Recent guesses</p>
+  <div id="history"></div>
+</section>
 </main>
 <script src="script.js"></script>
 </body>

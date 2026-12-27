@@ -1,5 +1,30 @@
 const $ = (id) => document.getElementById(id);
-let token, game, level, settings, total = 0, busy = false;
+let token, game, level, settings, busy = false;
+
+// Saved in this browser: only the 5 latest score updates, plus the total.
+const KEY = "andaza-scores";
+let total = 0, updates = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (saved && Array.isArray(saved.updates)) ({ total, updates } = saved);
+} catch {}
+
+function showScores() {
+  $("total").textContent = total;
+  $("recent").textContent = updates.length
+    ? "Last 5 rounds: " + updates.map((u) => `${u.level} +${u.points}`).join(", ")
+    : "";
+}
+
+function saveScore(points) {
+  total += points;
+  updates = [{ level, points, total }, ...updates].slice(0, 5); // oldest drops off
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ total, updates }));
+  } catch {}
+  showScores();
+}
+showScores();
 
 // Frontend-to-backend connection.
 async function api(data) {
@@ -87,13 +112,13 @@ $("form").onsubmit = async (event) => {
       $("form").hidden = true;
       $("again").hidden = false;
       if (r.result === "win") {
-        total += r.score ?? 0;
-        $("total").textContent = total;
+        if (r.score !== null) saveScore(r.score);
         say("You won!", `${guess} is the secret number.`);
       } else {
         mark = "✗";
         $("tries").textContent = `0 / ${game.max}`;
         $("score").textContent = "0 pts";
+        saveScore(0);
         say("Game over", `The number was ${r.number}.`);
       }
     }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guess the Number</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Guess the Number</h1>
+  <details>
+    <summary>How to play</summary>
+    <p>Easy: 1–25, 5 attempts, 5 points, −1 per wrong guess.</p>
+    <p>Medium: 1–30, 3 attempts, 15 points, −5 per wrong guess.</p>
+    <p>Hard: 1–50, 1 attempt, 25 points.</p>
+    <p>Custom: your own range, unlimited attempts, no score.</p>
+  </details>
+
+  <label>Level
+    <select id="level">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+      <option value="custom">Custom</option>
+    </select>
+  </label>
+  <div id="custom" hidden>
+    <label>Start <input id="start" type="number" value="1"></label>
+    <label>End <input id="end" type="number" value="100"></label>
+  </div>
+  <button id="play">Start game</button>
+
+  <div id="game" hidden>
+    <p id="info"></p>
+    <label>Your guess <input id="guess" type="number"></label>
+    <button id="send">Guess</button>
+  </div>
+  <p id="message" role="status"></p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

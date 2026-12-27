@@ -9,7 +9,9 @@ header{display:flex;gap:8px;align-items:center;padding:14px 20px;background:var(
 header .chip{margin-left:auto}
 main{max-width:64rem;margin:auto;padding:20px}
 #game{max-width:30rem;margin:auto}
-img{display:block;width:100%;max-width:20rem;height:13rem;object-fit:cover;margin:auto;border-radius:24px}
+img{display:block;width:100%;max-width:26rem;height:auto;margin:auto;border:1px solid var(--line);border-radius:24px}
+.logo-light,:root.light .logo-dark{display:none}
+:root.light .logo-light{display:block}
 h1{font-size:2rem;margin:20px 0 0}
 h2{display:flex;align-items:center;gap:8px;margin:0}
 h2 .chip{margin-left:auto}
@@ -36,3 +38,11 @@ input{display:block;width:100%;margin-top:4px;padding:10px 16px;border:1px solid
 .hint h2{justify-content:center;font-size:1.7rem}
 #history{display:flex;flex-wrap:wrap;gap:8px}
 #error{color:#ff8796}
+.grid{grid-template-columns:1fr}
+@media (min-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){
+  #modes{display:grid;grid-template-columns:minmax(0,1fr) 20rem;grid-template-rows:auto auto auto 1fr;column-gap:24px;align-items:start}
+  #modes>h1{margin:0}
+  #modes>h1,#modes>p,#modes>.grid{grid-column:1}
+  #modes>img{grid-column:2;grid-row:1/span 4;margin:0}
+}

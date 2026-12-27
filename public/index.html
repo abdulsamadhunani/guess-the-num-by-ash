@@ -16,7 +16,8 @@
 </header>
 <main>
 <section id="modes">
-  <img src="logo.jpg" alt="Andaza Lagao">
+  <img class="logo-dark" src="logo-dark.jpg" alt="Andaza Lagao">
+  <img class="logo-light" src="logo-light.jpg" alt="Andaza Lagao">
   <h1>Guess the Number</h1>
   <p>The bot picks a secret number. Each wrong guess tells you whether it is higher or lower.</p>
   <div class="grid">
@@ -25,7 +26,7 @@
 <article class="card hard"><h2>Hard<span class="chip">1–50 · 1 try</span></h2><p>A correct guess earns 25 points.</p><button class="btn" data-level="hard">Start Hard</button></article>
 <article class="card custom"><h2>Custom<span class="chip">Unlimited</span></h2><p>Choose your range. Unlimited attempts and no score.</p>
 <div class="two"><label>Min<input id="min" type="number" value="1"></label><label>Max<input id="max" type="number" value="100"></label></div>
-<button class="btn alt" data-level="custom">Start Custom</button></article>
+<button class="btn" data-level="custom">Start Custom</button></article>
   </div>
   <p id="error" role="alert"></p>
 </section>
